@@ -3,11 +3,11 @@ import ItemCard from '../components/ItemCard.jsx';
 import ItemForm from '../components/ItemForm.jsx';
 import { useItems, CATEGORIES } from '../context/ItemsContext.jsx';
 
-const FILTERS = ['All', 'Lost', 'Found', 'Claimed'];
+const FILTERS = ['Lost', 'Found', 'Claimed'];
 
 export default function Home() {
-  const { items, createItem } = useItems();
-  const [filter, setFilter] = useState('All');
+  const { items, createItem, loading } = useItems();
+  const [filter, setFilter] = useState(FILTERS[0]);
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -17,7 +17,6 @@ export default function Home() {
     return items
       .filter((i) => {
         if (filter === 'Claimed') return i.status === 'Claimed';
-        if (filter === 'All') return true;
         return i.report_type === filter && i.status !== 'Claimed';
       })
       .filter((i) => !category || i.category === category)
@@ -51,7 +50,11 @@ export default function Home() {
         </div>
       </div>
 
-      {visible.length ? (
+      {loading ? (
+        <div className="empty">
+          <h3>Loading items...</h3>
+        </div>
+      ) : visible.length ? (
         <div className="grid">{visible.map((i) => <ItemCard key={i.item_id} item={i} />)}</div>
       ) : (
         <div className="empty">
@@ -61,7 +64,7 @@ export default function Home() {
         </div>
       )}
 
-      {open && <ItemForm onClose={() => setOpen(false)} onSubmit={(d) => { createItem(d); setOpen(false); setFilter('All'); }} />}
+      {open && <ItemForm onClose={() => setOpen(false)} onSubmit={(d) => { createItem(d); setOpen(false); setFilter(d.report_type === 'Found' ? 'Found' : 'Lost'); }} />}
     </main>
   );
 }

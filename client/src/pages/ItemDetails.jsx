@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Badge from '../components/Badge.jsx';
 import ItemForm from '../components/ItemForm.jsx';
-import ClaimForm, { CLEAR_CLAIM } from '../components/ClaimForm.jsx';
+import ClaimForm from '../components/ClaimForm.jsx';
+import { CLEAR_CLAIM } from '../utils/claims.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useItems } from '../context/ItemsContext.jsx';
 import { canManage, timeAgo } from '../utils/helpers.js';
@@ -11,11 +12,21 @@ export default function ItemDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { getItem, updateItem, removeItem } = useItems();
+  const { getItem, updateItem, removeItem, loading } = useItems();
   const [editing, setEditing] = useState(false);
   const [claiming, setClaiming] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const item = getItem(id);
+
+  if (loading && !item) {
+    return (
+      <main className="container page">
+        <div className="empty">
+          <h3>Loading item...</h3>
+        </div>
+      </main>
+    );
+  }
 
   if (!item) {
     return (
