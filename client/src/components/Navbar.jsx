@@ -13,7 +13,9 @@ export default function Navbar() {
         <Link to="/" className="brand"><Logo />CampusFinds</Link>
         <nav className="nav-links" aria-label="Main">
           <NavLink to="/feed">Feed</NavLink>
+          <NavLink to="/profile">Profile</NavLink>
           {isAdmin && <NavLink to="/admin">Dashboard</NavLink>}
+          {isAdmin && <NavLink to="/accounts">Accounts</NavLink>}
         </nav>
         <div className="nav-user">
           <div className="nav-who">

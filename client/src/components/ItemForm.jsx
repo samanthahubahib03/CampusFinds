@@ -49,7 +49,7 @@ export default function ItemForm({ initial, onSubmit, onClose }) {
         </div>
 
         <label className="field">Item name
-          <input value={form.title} maxLength={100} onChange={(e) => set('title', e.target.value)} placeholder="e.g. Black AquaFlask 32oz" />
+          <input value={form.title} maxLength={100} onChange={(e) => set('title', e.target.value)} placeholder="Item name" />
         </label>
         <div className="row">
           <label className="field">Category
@@ -58,14 +58,14 @@ export default function ItemForm({ initial, onSubmit, onClose }) {
             </select>
           </label>
           <label className="field">Building / room
-            <input value={form.location} maxLength={100} onChange={(e) => set('location', e.target.value)} placeholder="e.g. IT Bldg Room 302" />
+            <input value={form.location} maxLength={100} onChange={(e) => set('location', e.target.value)} placeholder="Building / room" />
           </label>
         </div>
         <label className="field">Description
-          <textarea rows={3} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="Color, stickers, marks, time you last saw it" />
+          <textarea rows={3} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="Identifying details" />
         </label>
         <label className="field">Contact info
-          <input value={form.contact_info} maxLength={100} onChange={(e) => set('contact_info', e.target.value)} placeholder="Phone, email, or office where the item is kept" />
+          <input value={form.contact_info} maxLength={100} onChange={(e) => set('contact_info', e.target.value)} placeholder="Phone or email" />
         </label>
 
         <div className="field">

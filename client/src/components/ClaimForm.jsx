@@ -1,17 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fileToBase64 } from '../utils/helpers.js';
 
-// Used when an item is reopened, so the old claim record is cleared.
-export const CLEAR_CLAIM = {
-  claimed_by: null,
-  claimed_contact: null,
-  claim_notes: null,
-  claim_photo: null,
-  claimed_at: null,
-  released_by: null,
-  released_by_id: null,
-};
-
 export default function ClaimForm({ item, user, onClose, onSubmit }) {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
@@ -53,7 +42,7 @@ export default function ClaimForm({ item, user, onClose, onSubmit }) {
       claim_notes: notes.trim(),
       claim_photo: photo,
       claimed_at: new Date().toISOString(),
-      released_by: user?.name || '',
+      released_by: user?.full_name || '',
       released_by_id: user?.user_id ?? null,
     });
   };
@@ -72,11 +61,11 @@ export default function ClaimForm({ item, user, onClose, onSubmit }) {
         {error && <p className="error" role="alert">{error}</p>}
 
         <label className="field">Received by (full name)
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Maria Santos" autoFocus />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" autoFocus />
         </label>
 
-        <label className="field">Student ID or contact number
-          <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="e.g. 21-1234-567 or 0917 123 4567" />
+        <label className="field">ID Number or contact number
+          <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="ID Number or contact number" />
         </label>
 
         <div className="field">
@@ -89,12 +78,12 @@ export default function ClaimForm({ item, user, onClose, onSubmit }) {
         </div>
 
         <label className="field">Notes (optional)
-          <textarea rows="3" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Anything worth recording about the handover" />
+          <textarea rows="3" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Optional notes" />
         </label>
 
         <p className="muted">
           Recorded automatically: {new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
-          {user?.name ? `, released by ${user.name}` : ''}.
+          {user?.full_name ? `, released by ${user.full_name}` : ''}.
         </p>
 
         <div className="modal-foot">

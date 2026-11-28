@@ -8,10 +8,10 @@ import { SCHOOL, CAMPUS_PHOTO } from '../config.js';
 
 const I = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' };
 const CATS = [
-  { name: 'ID / Wallet', text: 'School IDs, cards, and wallets', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.800-2 3-2s2.400.6 3 2" /></svg> },
-  { name: 'Gadgets', text: 'Phones, calculators, flash drives', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><rect x="7" y="2.500" width="10" height="19" rx="2" /><path d="M11 18h2" /></svg> },
-  { name: 'Tumbler / Personal', text: 'Tumblers, umbrellas, keys', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><path d="M7 3h10l-1.200 17a1.500 1.500 0 0 1-1.500 1.400H9.700A1.500 1.500 0 0 1 8.200 20L7 3Z" /><path d="M7.500 8h9" /></svg> },
-  { name: 'Others', text: 'Bags, books, and everything else', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg> },
+  { name: 'ID/Wallet', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.800-2 3-2s2.400.6 3 2" /></svg> },
+  { name: 'Gadgets', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><rect x="7" y="2.500" width="10" height="19" rx="2" /><path d="M11 18h2" /></svg> },
+  { name: 'Tumbler/Personal', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><path d="M7 3h10l-1.200 17a1.500 1.500 0 0 1-1.500 1.400H9.700A1.500 1.500 0 0 1 8.200 20L7 3Z" /><path d="M7.500 8h9" /></svg> },
+  { name: 'Others', icon: <svg width="26" height="26" viewBox="0 0 24 24" {...I}><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg> },
 ];
 const STEPS = [
   { t: 'Report it', d: 'Post what you lost or found with a photo and the building where it happened.' },
@@ -53,8 +53,6 @@ export default function Landing() {
           </div>
           <div className="hero-art">
             {CAMPUS_PHOTO ? <img src={CAMPUS_PHOTO} alt={`${SCHOOL.name} campus`} /> : <CampusArt />}
-            <div className="chip chip-a"><i className="dot dot-found" />Student ID found at Library</div>
-            <div className="chip chip-b"><i className="dot dot-claimed" />Umbrella claimed</div>
           </div>
         </div>
       </section>
@@ -83,7 +81,7 @@ export default function Landing() {
           <div className="section-head"><h2>What people report</h2><p className="muted">Every post is sorted into one of four categories.</p></div>
           <div className="cats">
             {CATS.map((c) => (
-              <div className="cat" key={c.name}><span className="cat-icon">{c.icon}</span><h3>{c.name}</h3><p className="muted">{c.text}</p></div>
+              <div className="cat" key={c.name}><span className="cat-icon">{c.icon}</span><h3>{c.name}</h3></div>
             ))}
           </div>
         </div>
