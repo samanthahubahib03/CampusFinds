@@ -66,16 +66,20 @@ textarea { resize: vertical; }
 
 /* Navbar */
 .nav { background: rgba(255, 255, 255, .85); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-.nav-inner { display: flex; align-items: center; gap: 2rem; height: 66px; }
+.nav-inner { display: flex; align-items: center; gap: 2rem; min-height: 66px; position: relative; }
 .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; }
 .brand-mark { width: 22px; height: 22px; border-radius: 7px 7px 7px 2px; background: var(--brand); }
+.nav-menu { display: flex; align-items: center; gap: 2rem; flex: 1; min-width: 0; }
 .nav-links { display: flex; gap: .25rem; flex: 1; }
 .nav-links a { padding: .48rem .85rem; border-radius: 9px; font-weight: 600; color: var(--muted); transition: color .15s, background .15s; }
 .nav-links a:hover { color: var(--ink); background: #f1f1f3; }
 .nav-links a.active { color: var(--brand); background: var(--brand-soft); }
-.nav-user { display: flex; align-items: center; gap: .75rem; }
+.nav-user { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
 .nav-who { display: flex; flex-direction: column; text-align: right; line-height: 1.25; font-weight: 700; font-size: .85rem; }
 .nav-who small { color: var(--muted); font-weight: 500; }
+.nav-toggle { display: none; margin-left: auto; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 0; }
+.nav-toggle span { width: 18px; height: 2px; border-radius: 2px; background: currentColor; display: block; }
+.nav-toggle:hover { background: #f7f7f8; border-color: #cfd0d6; }
 
 /* Login */
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
@@ -155,6 +159,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .row-title { font-weight: 800; display: block; }
 .row-title:hover { color: var(--brand); }
 .row-actions { text-align: right; white-space: nowrap; }
+.row-actions .btn { margin-left: .25rem; }
+.row-actions .icon-action + .icon-action { margin-left: .35rem; }
 .icon-action { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
 .icon-action + .icon-action { margin-left: .35rem; }
 .icon-action:hover { background: var(--claimed-bg); border-color: var(--line); color: var(--ink); }
@@ -177,8 +183,6 @@ tbody tr:last-child td { border-bottom: 0; }
   .login-intro { padding: 2rem 1.5rem; min-height: 0; }
   .detail { grid-template-columns: 1fr; gap: 1.25rem; }
   .detail-info { padding: 0; }
-  .nav-inner { gap: 1rem; }
-  .nav-who { display: none; }
 }
 @media (max-width: 520px) { .row { grid-template-columns: 1fr; } .toolbar .segmented { width: 100%; } .toolbar .segmented button { flex: 1; padding-inline: .4rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -481,7 +485,15 @@ td small { display: block; font-size: .78rem; margin-top: .1rem; }
 .photo-pick:hover { border-color: var(--brand); background: #fff8f9; }
 .icon-btn:hover { color: var(--brand); background: var(--brand-soft); }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
+  .nav-inner { gap: .75rem; padding-block: .7rem; flex-wrap: wrap; }
+  .nav-toggle { display: inline-flex; }
+  .nav-menu { display: none; width: 100%; flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+  .nav-menu.is-open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; gap: .2rem; }
+  .nav-links a { display: block; }
+  .nav-user { margin-left: 0; justify-content: space-between; gap: 1rem; padding-top: .75rem; border-top: 1px dashed var(--line); }
+  .nav-who { text-align: left; }
   .toolbar { position: static; }
   .login-card { padding: 1.6rem 1.4rem 1.3rem; }
   .detail-info h1 { font-size: 1.7rem; }

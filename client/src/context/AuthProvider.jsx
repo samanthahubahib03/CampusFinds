@@ -9,14 +9,14 @@ export function AuthProvider({ children }) {
     try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
   });
 
-  const login = async (idNumber, password) => {
+  const login = async (idNumber, birthday) => {
     const res = await fetch(`${API_BASE}/api/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id_num: idNumber, password }),
+      body: JSON.stringify({ id_num: idNumber, birthday }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.message || 'Invalid ID Number or password.');
+    if (!res.ok) throw new Error(data.message || 'Invalid ID Number or birthday.');
     setUser(data);
     localStorage.setItem(KEY, JSON.stringify(data));
     return data;

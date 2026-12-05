@@ -8,9 +8,6 @@ export default function Profile() {
   const initialForm = () => ({
     full_name: user.full_name,
     email: user.email,
-    current_password: '',
-    new_password: '',
-    confirm_password: '',
   });
   const [form, setForm] = useState(initialForm);
   const [error, setError] = useState('');
@@ -30,23 +27,6 @@ export default function Profile() {
     }
 
     const payload = { full_name: form.full_name.trim(), email: form.email.trim() };
-    if (form.current_password || form.new_password || form.confirm_password) {
-      if (!form.current_password || !form.new_password || !form.confirm_password) {
-        setError('Fill in your current password, new password, and confirmation.');
-        return;
-      }
-      if (form.new_password !== form.confirm_password) {
-        setError('New passwords do not match.');
-        return;
-      }
-      if (form.new_password.length < 6) {
-        setError('New password must be at least 6 characters.');
-        return;
-      }
-      payload.current_password = form.current_password;
-      payload.new_password = form.new_password;
-      payload.confirm_password = form.confirm_password;
-    }
 
     setBusy(true);
     setError('');
@@ -125,41 +105,6 @@ export default function Profile() {
                 placeholder="name@campus.edu"
               />
             </label>
-
-            <p className="muted">Leave the password fields blank to keep your current password.</p>
-
-            <label className="field">Current password
-              <input
-                type="password"
-                value={form.current_password}
-                autoComplete="current-password"
-                onChange={(e) => setForm((f) => ({ ...f, current_password: e.target.value }))}
-                placeholder="Current password"
-              />
-            </label>
-
-            <div className="row">
-              <label className="field">New password
-                <input
-                  type="password"
-                  value={form.new_password}
-                  maxLength={100}
-                  autoComplete="new-password"
-                  onChange={(e) => setForm((f) => ({ ...f, new_password: e.target.value }))}
-                  placeholder="New password"
-                />
-              </label>
-              <label className="field">Confirm new password
-                <input
-                  type="password"
-                  value={form.confirm_password}
-                  maxLength={100}
-                  autoComplete="new-password"
-                  onChange={(e) => setForm((f) => ({ ...f, confirm_password: e.target.value }))}
-                  placeholder="Confirm password"
-                />
-              </label>
-            </div>
 
             <div className="modal-foot">
               <button type="button" className="btn btn-ghost" onClick={() => setEditing(false)}>Cancel</button>

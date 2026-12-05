@@ -132,9 +132,9 @@ CREATE TABLE IF NOT EXISTS users (
   full_name VARCHAR(100) NOT NULL,
   id_num VARCHAR(30) NOT NULL UNIQUE,
   email VARCHAR(100) UNIQUE,
-  password_hash TEXT,
   role VARCHAR(10) NOT NULL DEFAULT 'Student',
   status VARCHAR(10) NOT NULL DEFAULT 'Active',
+  birthday DATE
   created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
