@@ -8,7 +8,7 @@ const User = sequelize.define(
     full_name: { type: DataTypes.STRING(100), allowNull: false },
     id_num: { type: DataTypes.STRING(30), allowNull: false, unique: true },
     email: { type: DataTypes.STRING(100), unique: true },
-    password_hash: { type: DataTypes.TEXT },
+    birthday: { type: DataTypes.DATEONLY, allowNull: true },
     role: { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'Student' },
     status: { type: DataTypes.STRING(10), allowNull: false, defaultValue: 'Active' },
     created_at: { type: DataTypes.DATE, allowNull: false, defaultValue: DataTypes.NOW },

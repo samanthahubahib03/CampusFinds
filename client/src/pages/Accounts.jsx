@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useItems } from '../context/ItemsContext.jsx';
 import { timeAgo } from '../utils/helpers.js';
 
-const EMPTY_USER = { full_name: '', idSuffix: '', email: '', role: 'Student', status: 'Active' };
+const EMPTY_USER = { full_name: '', idSuffix: '', email: '', birthday: '', role: 'Student', status: 'Active' };
 
 export default function Accounts() {
   const { user } = useAuth();
@@ -35,8 +35,8 @@ export default function Accounts() {
   const submitUser = async (e) => {
     e.preventDefault();
     const suffix = form.idSuffix.trim();
-    if (!form.full_name.trim() || !suffix || !form.email.trim()) {
-      setError('Fill in the full name, ID Number suffix, and email.');
+    if (!form.full_name.trim() || !suffix || !form.email.trim() || !form.birthday) {
+      setError('Fill in the full name, ID Number suffix, email, and birthday.');
       return;
     }
     setBusy(true);
@@ -46,6 +46,7 @@ export default function Accounts() {
         full_name: form.full_name.trim(),
         id_num: `CTU-${suffix}`,
         email: form.email.trim(),
+        birthday: form.birthday,
         role: form.role,
         status: form.status,
       });
@@ -150,6 +151,7 @@ export default function Accounts() {
               <div><dt>Name</dt><dd>{viewing.full_name}</dd></div>
               <div><dt>ID Number</dt><dd>{viewing.id_num}</dd></div>
               <div><dt>Email</dt><dd>{viewing.email}</dd></div>
+              <div><dt>Birthday</dt><dd>{viewing.birthday || '—'}</dd></div>
               <div><dt>Role</dt><dd>{viewing.role}</dd></div>
               <div><dt>Status</dt><dd>{statusBadge(viewing.status)}</dd></div>
               <div><dt>Created</dt><dd>{timeAgo(viewing.created_at)}</dd></div>
@@ -210,7 +212,7 @@ export default function Accounts() {
             <div className="modal-head">
               <div>
                 <h2>Add user</h2>
-                <p className="muted">New accounts use the default password <strong>pass123</strong>.</p>
+                <p className="muted">Users sign in with their ID Number and birthday.</p>
               </div>
               <button type="button" className="icon-btn" onClick={() => setAddingUser(false)} aria-label="Close">×</button>
             </div>
@@ -240,17 +242,23 @@ export default function Accounts() {
               <label className="field">Role
                 <select value={form.role} onChange={(e) => set('role', e.target.value)}>
                   <option>Student</option>
+                  <option>Teacher</option>
                   <option>Admin</option>
                 </select>
               </label>
             </div>
 
-            <label className="field">Status
-              <select value={form.status} onChange={(e) => set('status', e.target.value)}>
-                <option>Active</option>
-                <option>Inactive</option>
-              </select>
-            </label>
+            <div className="row">
+              <label className="field">Birthday
+                <input type="date" value={form.birthday} onChange={(e) => set('birthday', e.target.value)} />
+              </label>
+              <label className="field">Status
+                <select value={form.status} onChange={(e) => set('status', e.target.value)}>
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+              </label>
+            </div>
 
             <div className="modal-foot">
               <button type="button" className="btn btn-ghost" onClick={() => setAddingUser(false)}>Cancel</button>
